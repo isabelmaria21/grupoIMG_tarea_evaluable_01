@@ -1,0 +1,16 @@
+name: rnaseq_analysis
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - pandas
+  - numpy
+  - scipy
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - pip
+  - pip:
+      - pydeseq2==0.5.4
+      - gseapy==1.3.2
