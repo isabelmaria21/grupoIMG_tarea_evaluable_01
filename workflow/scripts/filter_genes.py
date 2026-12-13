@@ -1,17 +1,25 @@
+import sys
+from pathlib import Path
+
+Path(snakemake.log[0]).parent.mkdir(parents=True, exist_ok=True)
+sys.stdout = sys.stderr = open(snakemake.log[0], "w", buffering=1)
+
 import argparse
 import pandas as pd
 import yaml
 from pathlib import Path
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--counts", required=True)
-parser.add_argument("--metadata", required=True)
-parser.add_argument("--output", required=True)
-parser.add_argument("--summary", required=True)
-args = parser.parse_args()
 
-with open("config/config.yaml") as f:
-    cfg = yaml.safe_load(f)
+from types import SimpleNamespace
+args = SimpleNamespace(
+    counts=snakemake.input.counts,
+    metadata=snakemake.input.metadata,
+    output=snakemake.output.counts,
+    summary=snakemake.output.summary
+)
+
+
+cfg = snakemake.config
 
 counts = pd.read_csv(args.counts, sep="\t", index_col=0)
 metadata = pd.read_csv(args.metadata, sep="\t", index_col=0)

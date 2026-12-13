@@ -1,13 +1,18 @@
+import sys
+from pathlib import Path
+
+Path(snakemake.log[0]).parent.mkdir(parents=True, exist_ok=True)
+sys.stdout = sys.stderr = open(snakemake.log[0], "w", buffering=1)
+
 import pandas as pd
 import yaml
 import sys
 from pathlib import Path
 
-with open("config/config.yaml") as f:
-    cfg = yaml.safe_load(f)
+cfg = snakemake.config
 
-counts = pd.read_csv(cfg["data"]["counts"], index_col=0)
-metadata = pd.read_csv(cfg["data"]["metadata"], index_col=0)
+counts = pd.read_csv(snakemake.input.counts, index_col=0)
+metadata = pd.read_csv(snakemake.input.metadata, index_col=0)
 
 print("Genes iniciales:", counts.shape[0])
 print("Muestras en counts:", counts.shape[1])
@@ -50,10 +55,10 @@ print("\nDistribucion por placa:")
 print(pd.crosstab(metadata["plate"], metadata[condition]))
 
 # Guardar los datos preparados
-outdir = Path("results/prepared")
+outdir = Path(snakemake.output.counts).parent
 outdir.mkdir(parents=True, exist_ok=True)
 
-counts.to_csv(outdir / "counts.tsv", sep="\t")
-metadata.to_csv(outdir / "metadata.tsv", sep="\t")
+counts.to_csv(snakemake.output.counts, sep="\t")
+metadata.to_csv(snakemake.output.metadata, sep="\t")
 
 print("\nPreparacion completada correctamente")

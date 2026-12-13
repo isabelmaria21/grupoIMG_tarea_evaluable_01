@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+Path(snakemake.log[0]).parent.mkdir(parents=True, exist_ok=True)
+sys.stdout = sys.stderr = open(snakemake.log[0], "w", buffering=1)
+
 import argparse
 import pandas as pd
 import numpy as np
@@ -6,15 +12,17 @@ from pathlib import Path
 from pydeseq2.dds import DeseqDataSet
 from pydeseq2.ds import DeseqStats
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--counts", required=True)
-parser.add_argument("--metadata", required=True)
-parser.add_argument("--outdir", required=True)
-parser.add_argument("--threads", type=int, default=2)
-args = parser.parse_args()
 
-with open("config/config.yaml") as f:
-    cfg = yaml.safe_load(f)
+from types import SimpleNamespace
+args = SimpleNamespace(
+    counts=snakemake.input.counts,
+    metadata=snakemake.input.metadata,
+    outdir=str(Path(snakemake.output.summary).parent),
+    threads=snakemake.threads
+)
+
+
+cfg = snakemake.config
 
 outdir = Path(args.outdir)
 outdir.mkdir(parents=True, exist_ok=True)

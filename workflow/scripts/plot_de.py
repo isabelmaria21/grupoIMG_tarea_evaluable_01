@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+Path(snakemake.log[0]).parent.mkdir(parents=True, exist_ok=True)
+sys.stdout = sys.stderr = open(snakemake.log[0], "w", buffering=1)
+
 import argparse
 import pandas as pd
 import numpy as np
@@ -9,13 +15,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--results", required=True)
-parser.add_argument("--outdir", required=True)
-args = parser.parse_args()
 
-with open("config/config.yaml") as f:
-    cfg = yaml.safe_load(f)
+from types import SimpleNamespace
+args = SimpleNamespace(
+    results=snakemake.input.results,
+    outdir=str(Path(snakemake.output.volcano).parent)
+)
+
+
+cfg = snakemake.config
 
 alpha = cfg["deseq2"]["alpha"]
 lfc = cfg["deseq2"]["lfc_threshold"]
