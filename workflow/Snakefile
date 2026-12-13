@@ -1,0 +1,15 @@
+configfile: "config/config.yaml"
+
+rule all:
+    input:
+        "results/full/filter_summary.tsv",
+        "results/full/de_summary.tsv",
+        "results/full/deseq2_all_results.tsv",
+        "results/full/deseq2_significant.tsv",
+        "results/full/deseq2_de.tsv",
+        "results/full/genes_up.tsv",
+        "results/full/genes_down.tsv",
+        "results/full/plot_volcano.png",
+        "results/full/plot_ma.png"
+
+include: "rules/analysis.smk"

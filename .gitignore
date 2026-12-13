@@ -1,0 +1,10 @@
+data/raw/
+results/
+logs/
+benchmarks/
+.snakemake/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
