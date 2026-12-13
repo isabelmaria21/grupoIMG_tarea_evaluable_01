@@ -1,0 +1,28 @@
+data:
+  counts: "data/raw/counts.csv.gz"
+  metadata: "data/raw/metadata.csv.gz"
+
+design:
+  condition_column: "site"
+  test: "Primary_Solid_Tumor"
+  reference: "Solid_Tissue_Normal"
+  covariates: ["plate"]
+  plate_strategy: "drop_if_not_estimable"
+
+filter:
+  min_count: 10
+
+deseq2:
+  alpha: 0.05
+  lfc_threshold: 1
+
+subsampling:
+  sizes: [3, 5, 10, 20]
+  seeds: [1, 2, 3, 4, 5]
+
+enrichment:
+  libraries:
+    go_bp: "GO_Biological_Process_2023"
+    reactome: "Reactome_2022"
+  directions: ["up", "down"]
+  subsets: ["full", "n3_s1"]
