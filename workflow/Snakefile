@@ -13,3 +13,4 @@ rule all:
         "results/full/plot_ma.png"
 
 include: "rules/analysis.smk"
+include: "rules/subsampling.smk"
