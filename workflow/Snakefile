@@ -14,3 +14,4 @@ rule all:
 
 include: "rules/analysis.smk"
 include: "rules/subsampling.smk"
+include: "rules/enrichment.smk"
