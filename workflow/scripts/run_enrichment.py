@@ -36,7 +36,30 @@ genes = (
 genes = [gene for gene in genes if gene]
 
 if not genes:
-    raise ValueError("La lista de genes esta vacia")
+    print("Lista de genes vacia. Se omite el enriquecimiento.")
+
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    columns = [
+        "Gene_set",
+        "Term",
+        "Overlap",
+        "P-value",
+        "Adjusted P-value",
+        "Old P-value",
+        "Old Adjusted P-value",
+        "Odds Ratio",
+        "Combined Score",
+        "Genes"
+    ]
+
+    pd.DataFrame(columns=columns).to_csv(
+        output, sep="\t", index=False
+    )
+
+    print("Archivo vacio generado:", output)
+    raise SystemExit(0)
 
 print("Biblioteca:", library)
 print("Numero de genes:", len(genes))
