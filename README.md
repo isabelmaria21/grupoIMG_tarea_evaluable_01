@@ -25,7 +25,7 @@ Crear el entorno de trabajo:
 
 ```bash
 conda env create -f environment.yml
-conda activate snakemake
+conda activate tarea_evaluable_01
 ```
 
 Realizar una simulación del flujo:
@@ -135,3 +135,28 @@ snakemake --rulegraph | dot -Tpng > docs/rulegraph.png
 El flujo de trabajo utiliza reglas reutilizables, parámetros centralizados, semillas definidas y entornos Conda para facilitar la reproducibilidad del análisis.
 
 Snakemake gestiona automáticamente las dependencias entre las diferentes etapas y permite ejecutar el análisis completo mediante un único comando.
+
+### 11. Datos de entrada
+
+Los datos originales están disponibles en el aula virtual de la asignatura.
+
+Antes de ejecutar el flujo, deben colocarse en:
+
+- data/raw/counts.csv.gz
+- data/raw/metadata.csv.gz
+
+Los datos originales no se incluyen en el repositorio de GitHub.
+### 12. Autoría y contribuciones
+
+Proyecto realizado individualmente por Isabel María Gázquez.
+
+La autora ha participado en todas las etapas del proyecto:
+
+- Configuración del repositorio y entornos Conda.
+- Bloque A: preparación de datos y expresión diferencial.
+- Bloque B: submuestreos y enriquecimiento funcional.
+- Cálculo de métricas de estabilidad.
+- Evaluación del rendimiento computacional.
+- Generación de figuras y documentación.
+- Automatización e integración del flujo mediante Snakemake.
+- Validación del flujo de trabajo.
