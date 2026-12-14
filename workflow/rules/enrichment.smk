@@ -24,3 +24,15 @@ rule functional_enrichment:
             --config {input.config} \
             --output {output} > {log} 2>&1
         """
+rule plot_enrichment:
+    input:
+        "results/{subset}/enrichment/{direction}_{library}.tsv"
+    output:
+        "results/{subset}/enrichment/{direction}_{library}.png"
+    conda:
+        "../envs/analysis.yaml"
+    log:
+        "logs/{subset}/enrichment/plot_{direction}_{library}.log"
+    threads: 1
+    script:
+        "../scripts/plot_enrichment.py"
