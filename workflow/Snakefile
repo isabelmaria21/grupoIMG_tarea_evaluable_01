@@ -1,15 +1,56 @@
 configfile: "config/config.yaml"
 
+SIZES = config["subsampling"]["sizes"]
+SEEDS = config["subsampling"]["seeds"]
+
+SUBSETS = ["full"] + expand(
+    "n{n}_s{seed}",
+    n=SIZES,
+    seed=SEEDS
+)
+
+DIRECTIONS = config["enrichment"]["directions"]
+LIBRARIES = list(config["enrichment"]["libraries"])
+PLOT_SUBSETS = config["enrichment"]["subsets"]
+
+
 rule all:
     input:
-        "results/full/filter_summary.tsv",
-        "results/full/de_summary.tsv",
-        "results/full/deseq2_all_results.tsv",
-        "results/full/deseq2_significant.tsv",
-        "results/full/deseq2_de.tsv",
-        "results/full/genes_up.tsv",
-        "results/full/genes_down.tsv",
+        expand(
+            "results/{subset}/{file}",
+            subset=SUBSETS,
+            file=[
+                "filter_summary.tsv",
+                "de_summary.tsv",
+                "deseq2_all_results.tsv",
+                "deseq2_significant.tsv",
+                "deseq2_de.tsv",
+                "genes_up.tsv",
+                "genes_down.tsv"
+            ]
+        ),
+        expand(
+            "results/{subset}/enrichment/{direction}_{library}.tsv",
+            subset=SUBSETS,
+            direction=DIRECTIONS,
+            library=LIBRARIES
+        ),
+        expand(
+            "results/{subset}/enrichment/{direction}_{library}.png",
+            subset=PLOT_SUBSETS,
+            direction=DIRECTIONS,
+            library=LIBRARIES
+        ),
         "results/full/plot_volcano.png",
-        "results/full/plot_ma.png"
+        "results/full/plot_ma.png",
+        "results/summary/metrics.tsv",
+        "results/summary/n_de.tsv",
+        "results/summary/metrics.png",
+        "results/summary/runtime.tsv",
+        "results/summary/runtime.png"
+
 
 include: "rules/analysis.smk"
+include: "rules/subsampling.smk"
+include: "rules/enrichment.smk"
+include: "rules/metrics.smk"

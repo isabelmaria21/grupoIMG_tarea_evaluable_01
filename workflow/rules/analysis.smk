@@ -19,18 +19,28 @@ rule prepare_data:
 
 rule filter_genes:
     input:
-        counts="results/prepared/counts.tsv",
-        metadata="results/prepared/metadata.tsv",
+        counts=lambda wc: (
+            "results/prepared/counts.tsv"
+            if wc.subset == "full"
+            else f"results/{wc.subset}/counts.tsv"
+        ),
+        metadata=lambda wc: (
+            "results/prepared/metadata.tsv"
+            if wc.subset == "full"
+            else f"results/{wc.subset}/metadata.tsv"
+        ),
         cfg="config/config.yaml"
     output:
-        counts="results/full/counts_filtered.tsv",
-        summary="results/full/filter_summary.tsv"
+        counts="results/{subset}/counts_filtered.tsv",
+        summary="results/{subset}/filter_summary.tsv"
+    wildcard_constraints:
+        subset="full|n[0-9]+_s[0-9]+"
     conda:
         "../envs/analysis.yaml"
     log:
-        "logs/full/filter_genes.log"
+        "logs/{subset}/filter_genes.log"
     benchmark:
-        "benchmarks/full/filter_genes.tsv"
+        "benchmarks/{subset}/filter_genes.tsv"
     threads: 1
     script:
         "../scripts/filter_genes.py"
@@ -38,22 +48,28 @@ rule filter_genes:
 
 rule differential_expression:
     input:
-        counts="results/full/counts_filtered.tsv",
-        metadata="results/prepared/metadata.tsv",
+        counts="results/{subset}/counts_filtered.tsv",
+        metadata=lambda wc: (
+            "results/prepared/metadata.tsv"
+            if wc.subset == "full"
+            else f"results/{wc.subset}/metadata.tsv"
+        ),
         cfg="config/config.yaml"
     output:
-        all="results/full/deseq2_all_results.tsv",
-        significant="results/full/deseq2_significant.tsv",
-        de="results/full/deseq2_de.tsv",
-        up="results/full/genes_up.tsv",
-        down="results/full/genes_down.tsv",
-        summary="results/full/de_summary.tsv"
+        all="results/{subset}/deseq2_all_results.tsv",
+        significant="results/{subset}/deseq2_significant.tsv",
+        de="results/{subset}/deseq2_de.tsv",
+        up="results/{subset}/genes_up.tsv",
+        down="results/{subset}/genes_down.tsv",
+        summary="results/{subset}/de_summary.tsv"
+    wildcard_constraints:
+        subset="full|n[0-9]+_s[0-9]+"
     conda:
         "../envs/analysis.yaml"
     log:
-        "logs/full/deseq2.log"
+        "logs/{subset}/deseq2.log"
     benchmark:
-        "benchmarks/full/deseq2.tsv"
+        "benchmarks/{subset}/deseq2.tsv"
     threads: 2
     script:
         "../scripts/run_deseq2.py"
